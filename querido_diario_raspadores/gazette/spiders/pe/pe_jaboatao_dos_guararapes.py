@@ -27,7 +27,7 @@ class PeJaboataoDosGuararapesSpider(BaseGazetteSpider):
     TERRITORY_ID = "2607901"
     name = "pe_jaboatao_dos_guararapes"
     allowed_domains = ["diariooficial.jaboatao.pe.gov.br"]
-    start_date = date(2015, 10, 3)
+    start_date = date(2015, 10, 1)
 
     BASE_URL = "https://diariooficial.jaboatao.pe.gov.br"
 
