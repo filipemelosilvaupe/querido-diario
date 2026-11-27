@@ -21,7 +21,7 @@ class PeJaboataoDosGuararapesSpider(BaseGazetteSpider):
     Detalhes de implementação:
         - ``/category/diario-oficial-AAAA?page=N`` lista 12 edições por página,
           da mais nova para a mais antiga.
-        - Páginas de dias de 2015 em diante foram vistas no site novo.
+        - A edição mais antiga no site novo é de 01/10/2015 (nº 184).
     """
 
     TERRITORY_ID = "2607901"
