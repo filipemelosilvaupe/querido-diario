@@ -1,5 +1,7 @@
 **English (US)** | [Português (BR)](README.md)
 
+> **This repository is a fork** of [okfn-brasil/querido-diario](https://github.com/okfn-brasil/querido-diario) (MIT license), focused on the 184 municipalities of Pernambuco plus Fernando de Noronha. Spiders for other states were removed.
+
 <p align="center">
   <a href="https://queridodiario.ok.org.br/sobre" target="_blank"> <img alt="Querido Diário" src="docs/images/querido-diario-logo.png" width="200">
   </a>

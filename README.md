@@ -1,5 +1,7 @@
 **Português (BR)** | [English (US)](README-en-US.md)
 
+> **Este repositório é um fork** de [okfn-brasil/querido-diario](https://github.com/okfn-brasil/querido-diario) (licença MIT), focado nos 184 municípios de Pernambuco e Fernando de Noronha. Os raspadores de outros estados foram removidos.
+
 <p align="center">
   <a href="https://queridodiario.ok.org.br/sobre" target="_blank"> <img alt="Querido Diário" src="docs/images/querido-diario-logo.png" width="200">
   </a>
