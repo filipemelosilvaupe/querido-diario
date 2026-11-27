@@ -32,6 +32,8 @@ dependencies = [
 ]
 
 [dependency-groups]
+# Ferramentas de análise (tools/): não são necessárias para raspar.
+analysis = ["pypdf"]
 dev = [
     "black",
     "flake8",
