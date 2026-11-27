@@ -22,6 +22,7 @@ Files go to `querido_diario_raspadores/data/` and records to the local SQLite fi
 | Spider | Source | Covers |
 |---|---|---|
 | `pe_recife` | Diário Oficial do Recife public API | Recife, from 2015-01-03 (47 early-2015 editions are text-only and skipped) |
+| `pe_caruaru` | diariooficial.caruaru.pe.gov.br (JSON endpoint) | Caruaru, from 2011-12-07 |
 | `pe_jaboatao_dos_guararapes` | diariooficial.jaboatao.pe.gov.br (HTML page per day) | Jaboatão, from 2015-10-01 |
 | `pe_petrolina` | DOEM | Petrolina |
 | `pe_cabrobo` | DOSP | Cabrobó |
@@ -42,6 +43,14 @@ uv run --group analysis python tools/amupe_act_index.py GAZETTE.pdf acts.jsonl
 ```
 
 Each act has its own official page: `https://www.diariomunicipal.com.br/amupe/materia/<id>`.
+
+## Not covered yet
+
+- Santa Cruz: its portal is behind a Cloudflare challenge, which the project middleware
+  detects and aborts on. It is not bypassed.
+- Fernando de Noronha: no municipal gazette portal found (state district).
+- Bom Conselho and Serra Talhada: published through AMUPE (picked up by `pe_amupe`),
+  but they appear rarely in the sampled editions.
 
 ## Limits to keep in mind
 
