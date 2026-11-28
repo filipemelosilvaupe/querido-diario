@@ -21,20 +21,26 @@ def expand(terms):
     out=list(terms)
     for t in terms: out+=SYN.get(t,[])
     return list(dict.fromkeys(out))
-def search(q,ibge=None,k=14,per_law=3,pool=80):
-    """BM25 over the town's chunks, then at most `per_law` chunks per law so one area-specific law cannot fill the list."""
+def _query(fts,ibge,extra,limit):
+    sql="SELECT c.rowid,m.town,m.label,m.year,m.status,m.source_url,m.text_status,m.amended_by,m.kind,bm25(chunks) s,c.body FROM chunks c JOIN meta m ON m.rowid=c.rowid WHERE chunks MATCH ? AND m.naming=0"+extra
+    args=[fts]
+    if ibge: sql+=" AND m.ibge=?";args.append(ibge)
+    return db.execute(sql+" ORDER BY s LIMIT ?",args+[limit]).fetchall()
+def search(q,ibge=None,k=14,per_law=3,base_slots=6):
+    """1) the town's base laws (Plano Diretor, land use, building code) get guaranteed slots;
+    2) the rest by BM25 over everything except naming/administrative laws;
+    3) at most `per_law` chunks per law, so no single law fills the list."""
     terms=expand([t for t in norm(q).split() if t not in STOP and len(t)>1])
     if not terms: return []
     fts=" OR ".join(f'"{t}"' for t in dict.fromkeys(terms))
-    sql="SELECT c.rowid,m.town,m.label,m.year,m.status,m.source_url,m.text_status,m.amended_by,m.kind,bm25(chunks) s,c.body FROM chunks c JOIN meta m ON m.rowid=c.rowid WHERE chunks MATCH ?"
-    args=[fts]
-    if ibge: sql+=" AND m.ibge=?";args.append(ibge)
-    sql+=" ORDER BY s LIMIT ?";args.append(pool)
-    out=[];seen={}
-    for r in db.execute(sql,args).fetchall():
-        if seen.get(r[2],0)>=per_law: continue
-        seen[r[2]]=seen.get(r[2],0)+1;out.append(r)
-        if len(out)>=k: break
+    out=[];seen={};ids=set()
+    def take(rows,cap):
+        n=0
+        for r in rows:
+            if r[0] in ids or seen.get(r[2],0)>=per_law or len(out)>=k or n>=cap: continue
+            seen[r[2]]=seen.get(r[2],0)+1;ids.add(r[0]);out.append(r);n+=1
+    if ibge: take(_query(fts,ibge," AND m.is_base=1",40),base_slots)
+    take(_query(fts,ibge,"",80),k)
     return out
 SYSTEM="""Você responde perguntas sobre legislação urbanística municipal de Pernambuco para uma incorporadora.
 REGRAS:

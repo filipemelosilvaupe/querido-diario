@@ -4,8 +4,18 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.join(HERE,"..","data");db=sqlite3.connect(f"{DATA}/index.db");db.executescript("""
 DROP TABLE IF EXISTS chunks;DROP TABLE IF EXISTS meta;
 CREATE VIRTUAL TABLE chunks USING fts5(body, tokenize='unicode61 remove_diacritics 2');
-CREATE TABLE meta(rowid INTEGER PRIMARY KEY, ibge TEXT, town TEXT, label TEXT, year INT, status TEXT, source_url TEXT, text_status TEXT, topics TEXT, amended_by TEXT, kind TEXT, article TEXT);
+CREATE TABLE meta(rowid INTEGER PRIMARY KEY, ibge TEXT, town TEXT, label TEXT, year INT, status TEXT, source_url TEXT, text_status TEXT, topics TEXT, amended_by TEXT, kind TEXT, article TEXT, naming INT DEFAULT 0, is_base INT DEFAULT 0);
 """)
+import csv
+# Laws that name streets, transfer land or hand out titles: never useful as an answer to a rules question
+NAMING=re.compile(r"^\s*(denomin|d[áa](-se)? (o )?nome|desafeta|autoriza|reconhece|declara|concede|outorga (o )?(t[ií]tulo|medalha|diploma)|abre cr[ée]dito|institui o dia|institui a semana)",re.I)
+# Base laws per town (Plano Diretor, land use, building code) as picked in key_laws.csv
+BASE=set()
+try:
+    for r in csv.DictReader(open(os.path.join(HERE,"..","key_laws.csv"),encoding="utf-8")):
+        if r["role"]=="base_or_standalone" and r["category"] in ("plano_diretor","uso_ocupacao_parcelamento_solo","codigo_obras_edificacoes"):
+            BASE.add((r["ibge"],re.sub(r"\D","",r["number"] or ""),str(r["year"])))
+except OSError: pass
 def split(text,max_chars=1800):
     parts=re.split(r"(?=\bArt\.?\s?\d+[ºo°]?[\s\-.])",text)
     out=[];cur=""
@@ -28,7 +38,7 @@ for l in (open(_f,encoding="utf-8") if os.path.exists(_f) else gzip.open(os.path
         rid+=1;head=f"{r['town']} {label} {r.get('ementa') or ''}"
         db.execute("INSERT INTO chunks(rowid,body) VALUES(?,?)",(rid,head+" "+t))
         m=re.match(r"Art\.?\s?(\d+)",t)
-        db.execute("INSERT INTO meta VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",(rid,r["ibge"],r["town"],label,r["year"],r["status"],src["url"],src["text_status"],",".join(r["topics"]),ab,"text" if r.get("text") else "ementa_only",(m.group(1) if m else None)))
+        db.execute("INSERT INTO meta VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(rid,r["ibge"],r["town"],label,r["year"],r["status"],src["url"],src["text_status"],",".join(r["topics"]),ab,"text" if r.get("text") else "ementa_only",(m.group(1) if m else None),int(bool(NAMING.match(r.get("ementa") or ""))),int((r["ibge"],re.sub(r"\D","",r["number"] or ""),str(r["year"])) in BASE and bool(r.get("text")))))
         n+=1
 
 # Extra sources not in norms.jsonl (Olinda pilot): flagged so the answer can warn about them
@@ -41,5 +51,6 @@ for ib,town,path,label,year,status,url,tstat,topic in EXTRA:
     for t in split(txt):
         rid+=1;db.execute("INSERT INTO chunks(rowid,body) VALUES(?,?)",(rid,f"{town} {label} {t}"))
         m=re.match(r"Art\.?\s?(\d+)",t.strip())
-        db.execute("INSERT INTO meta VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",(rid,ib,town,label,year,status,url,tstat,topic,"","text",(m.group(1) if m else None)));n+=1
+        db.execute("INSERT INTO meta VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(rid,ib,town,label,year,status,url,tstat,topic,"","text",(m.group(1) if m else None),0,0));n+=1
+print("base-law chunks:",db.execute("select count(*) from meta where is_base=1").fetchone()[0],"| naming-law chunks:",db.execute("select count(*) from meta where naming=1").fetchone()[0])
 db.commit();print(n,"chunks indexed ->",f"{DATA}/index.db")
