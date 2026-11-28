@@ -1,0 +1,53 @@
+"""Ask a question about a Pernambuco town's urban-planning rules, answered only from the catalog.
+
+  python3 ask.py "Qual o gabarito máximo na ZVE 02 em Olinda?"            # prints sources + the prompt (no LLM)
+  ANTHROPIC_API_KEY=... python3 ask.py "..." --llm                          # asks Claude (needs `pip install anthropic`)
+"""
+import os,re,sys,sqlite3,unicodedata,json
+HERE=os.path.dirname(os.path.abspath(__file__))
+db=sqlite3.connect(os.path.join(HERE,"..","data","index.db"))
+norm=lambda s:re.sub(r"[^a-z0-9 ]"," ",unicodedata.normalize("NFD",s.lower()).encode("ascii","ignore").decode())
+TOWNS={r[0]:r[1] for r in db.execute("SELECT DISTINCT ibge,town FROM meta")}
+STOP=set("a o as os de da do das dos em no na nos nas um uma uns umas e ou que qual quais quanto quantos como para por com sem se ao aos ha tem ser posso pode podem eh sao qual onde quando existe existem sobre entre mais menos maximo maxima minimo minima".split())
+def detect_town(q):
+    nq=" "+norm(q)+" ";best=None
+    for ib,name in TOWNS.items():
+        if " "+norm(name)+" " in nq and (best is None or len(name)>len(best[1])): best=(ib,name)
+    return best
+def search(q,ibge=None,k=10):
+    terms=[t for t in norm(q).split() if t not in STOP and len(t)>1]
+    if not terms: return []
+    fts=" OR ".join(f'"{t}"' for t in dict.fromkeys(terms))
+    sql="SELECT c.rowid,m.town,m.label,m.year,m.status,m.source_url,m.text_status,m.amended_by,m.kind,bm25(chunks) s,c.body FROM chunks c JOIN meta m ON m.rowid=c.rowid WHERE chunks MATCH ?"
+    args=[fts]
+    if ibge: sql+=" AND m.ibge=?";args.append(ibge)
+    sql+=" ORDER BY (CASE m.kind WHEN 'text' THEN 0 ELSE 1 END)*0.0 + s LIMIT ?";args.append(k)
+    return db.execute(sql,args).fetchall()
+SYSTEM="""Você responde perguntas sobre legislação urbanística municipal de Pernambuco para uma incorporadora.
+REGRAS:
+1. Use SOMENTE os trechos numerados abaixo. Não use conhecimento externo.
+2. Cite sempre assim: [n] (lei, artigo se houver). Dê o link da fonte quando citar.
+3. Se os trechos não bastam, diga "Não encontrei isso nas fontes disponíveis" e diga o que falta.
+4. Se uma lei aparece como alterada ou revogada, avise e diga que o texto pode estar desatualizado.
+5. Avise quando a fonte for OCR (números podem estar errados) ou só a ementa (texto não lido).
+6. Nada aqui foi verificado por uma pessoa. Diga que a resposta é uma pista a conferir, não parecer jurídico.
+7. Se faltar a zona do terreno (o mapa de zoneamento não está nos dados), diga isso."""
+def build_prompt(q,rows):
+    ctx=[]
+    for i,r in enumerate(rows,1):
+        _,town,label,year,status,url,tstat,amended,kind,s,body=r
+        flag=f" | STATUS: {status}" + (f" | ALTERADA/REVOGADA POR: {amended}" if amended else "")
+        ctx.append(f"[{i}] {town} — {label}{flag} | texto: {tstat} | fonte: {url}\n{body[:1800]}")
+    return SYSTEM+"\n\nTRECHOS:\n\n"+"\n\n".join(ctx)+f"\n\nPERGUNTA: {q}\n"
+if __name__=="__main__":
+    args=[a for a in sys.argv[1:] if not a.startswith("--")];q=" ".join(args)
+    t=detect_town(q);rows=search(q,t[0] if t else None)
+    print(f"Cidade detectada: {t[1] if t else 'nenhuma (busca em todas)'} | {len(rows)} trechos\n")
+    for i,r in enumerate(rows,1): print(f"[{i}] {r[1]} — {r[2]} | {r[4]} | {r[8]} | {r[5]}")
+    prompt=build_prompt(q,rows)
+    if "--llm" in sys.argv:
+        import anthropic
+        c=anthropic.Anthropic();m=c.messages.create(model=os.environ.get("QA_MODEL","claude-haiku-5-5"),max_tokens=1200,messages=[{"role":"user","content":prompt}])
+        print("\n=== RESPOSTA ===\n"+m.content[0].text)
+    else:
+        open(os.path.join(HERE,"..","data","last_prompt.txt"),"w").write(prompt);print(f"\n(sem LLM) Prompt salvo em catalog/data/last_prompt.txt — cole em qualquer LLM, ou rode com --llm")

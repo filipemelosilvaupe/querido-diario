@@ -1,0 +1,456 @@
+{
+ "town": "Olinda",
+ "territory_id": "2609600",
+ "generated_from": "SAPL Olinda API (2,544 norms) + AMUPE gazette act pages",
+ "coverage_limits": [
+  "Relations found only from: ementas of all 2,544 SAPL norms, SAPL's 7 'norma relacionada' links, and full text of 15 targeted laws.",
+  "1,184 of 1,233 SAPL norms from 2009 onward are scans without a text layer; only 15 were OCR'd.",
+  "SAPL data_vigencia is empty for all norms.",
+  "Câmara public Drive folder 'Leis 2002' has no Lei Complementar 13/2002 (checked via Drive connector).",
+  "SAPL holds Lei Complementar nº 1 (1990) and nº 45 onward (2014+); LCs 2-44 (including the Código de Obras LC 13/2002 and the 2004 Plano Diretor) are missing from SAPL."
+ ],
+ "status_values": {
+  "in_force_unverified": "no repeal found, not human-checked",
+  "needs_legal_review": "conflict or ambiguity a lawyer must resolve",
+  "source_missing": "base text not obtained",
+  "likely_superseded": "replaced in practice, not formally verified"
+ },
+ "laws": [
+  {
+   "key": "LC-54-2020",
+   "sapl_id": 1840,
+   "title": "Lei Complementar nº 54, de 30 de dezembro de 2020",
+   "ementa": "Institui o Plano Diretor de Olinda e dá outras providências.",
+   "sapl_date": "2020-12-30",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/1840",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2020/1840/lei_complementar_54_2020_pub.pdf",
+   "topic": "Plano Diretor",
+   "text_status": "clean text (AMUPE gazette act 5906EAFC, published 2021-01-15)",
+   "gazette": {
+    "act_id": "5906EAFC",
+    "url": "https://www.diariomunicipal.com.br/amupe/materia/5906EAFC",
+    "published": "2021-01-15",
+    "edition": 2751
+   },
+   "effective_date": "2021-01-15",
+   "effective_basis": "Art. 281 'entra em vigor na data de sua publicação'",
+   "status": "in_force_unverified",
+   "status_reason": "Amended by LC 60/2022 (arts. 269, 271, 272 only). No other amendment found, but only ementas and 14 OCR'd/clean texts were checked.",
+   "current_text_overrides": [
+    {
+     "article": "269",
+     "replaced_by": "LC-60-2022",
+     "note": "rewritten"
+    },
+    {
+     "article": "271",
+     "replaced_by": "LC-60-2022",
+     "note": "rewritten"
+    },
+    {
+     "article": "272",
+     "replaced_by": "LC-60-2022",
+     "note": "revoked"
+    }
+   ],
+   "open_questions": [
+    "Plano Diretor annex numbering is inconsistent (arts. cite Anexo 03/07; art. 280 lists 6 annexes; parameter table is Anexo 6)",
+    "Anexo 6 table is flattened text; column mapping machine-read"
+   ]
+  },
+  {
+   "key": "LC-60-2022",
+   "sapl_id": 1636,
+   "title": "Lei Complementar nº 60, de 01 de julho de 2022",
+   "ementa": "Altera as disposições transitórias da Lei Complementar Municipal n° 054/2020, de 30 de dezembro de 2020 (Plano Diretor de Olinda), e dá outras providências.",
+   "sapl_date": "2022-07-01",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/1636",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2022/1636/lei_complementar_60_2022.pdf",
+   "topic": "Plano Diretor transitional rules",
+   "text_status": "OCR (scan)",
+   "effective_date": null,
+   "effective_basis": "Art. 3 'entra em vigor na data de sua publicação'; publication date not found (SAPL date 2022-07-01 is the sanction date; OCR shows Câmara date 16 June 2022)",
+   "status": "in_force_unverified",
+   "relations": [
+    {
+     "type": "amends",
+     "target": "LC-54-2020",
+     "provisions": "arts. 269 and 271",
+     "evidence": {
+      "source_text": "SAPL norma 1636 (OCR)",
+      "quote": "NICIPAL DE OLINDA decreta, E eu sanciono a prepeniemsl , Em, 01 de jul A LUPÉRCIO/ OS D »a ENTO a | Art. 1º - Os artigos 269 e 271, do Título IV — Disposições Transitórias e Finais, da Lei Complementar Municipal nº 54/2020, passam a vigorar"
+     }
+    },
+    {
+     "type": "repeals",
+     "target": "LC-54-2020",
+     "provisions": "art. 272",
+     "evidence": {
+      "source_text": "SAPL norma 1636 (OCR)",
+      "quote": "da publicação desta Lei Complementar. Art. 3º - Esta Lei entra em vigor n a data de sua publicação. Art. 4º - Fica revogado o art. 272, da Lei Complementar nº 54/2020. Casa Bernardo Vieira de /Melo, Dlinda-PE/ 16 de junho de 2022, SAULO HOLANDA"
+     }
+    },
+    {
+     "type": "clock",
+     "target": "LC-54-2020",
+     "provisions": "arts. 269, 271",
+     "note": "2-year period counts from publication of LC 60",
+     "evidence": {
+      "source_text": "SAPL norma 1636 (OCR)",
+      "quote": "lo prazo de até 2 (dois) anos, os quais serão renováveis, uma única vez, por igual período.” (NR) Art. 2º - O marco temporal inicial do prazo de 2 (dois) anos a que se referem os artigos 269 e 271, da Lei Complementar Municipal nº 54/2020, se"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-5631-2008",
+   "sapl_id": 433,
+   "title": "Lei Ordinária nº 5.631, de 23 de dezembro de 2008",
+   "ementa": "Estabelece a Lei de Uso, Ocupação e Parcelamento do Solo do Município de Olinda.",
+   "sapl_date": "2008-12-23",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/433",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2008/433/5631.pdf",
+   "topic": "Lei de Uso, Ocupação e Parcelamento do Solo (LUOPAS)",
+   "text_status": "OCR (scan, noisy)",
+   "effective_date": null,
+   "effective_basis": "Art. 177 'entra em vigor na data de sua publicação'; publication date not found",
+   "status": "needs_legal_review",
+   "status_reason": "Not expressly repealed by LC 54/2020 (generic clause only). LC 54/2020 still cites it (arts. 88, 275); ZEIS laws up to 2017 apply it. Which zone rules still apply is unresolved.",
+   "relations": [
+    {
+     "type": "referenced_by",
+     "target": "LC-54-2020",
+     "provisions": "arts. 88, 275",
+     "evidence": {
+      "source_text": "AMUPE act 5906EAFC (gazette HTML)",
+      "quote": "ítios históricos isolados os abaixo relacionados, constantes da Lei de Uso, Ocupação e Parcelamento do Solo – LUOPAS/Lei nº 5.631/2008, deverão ser determinados parâmetros urbanísticos através de legislações específicas, conforme diretrizes con"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-5914-2014",
+   "sapl_id": 171,
+   "title": "Lei Ordinária nº 5.914, de 30 de dezembro de 2014",
+   "ementa": "Institui e regulamenta a outorga onerosa do direito de construir no Município de Olinda.",
+   "sapl_date": "2014-12-30",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/171",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2014/171/lei59142014.pdf",
+   "topic": "Outorga onerosa do direito de construir",
+   "text_status": "OCR (scan, noisy)",
+   "status": "needs_legal_review",
+   "status_reason": "Written under the old Plano Diretor (LC 24/2004) and cites its annex. LC 54/2020 arts. 131-136 restate outorga for ZVE 02, 04, 05 without a price formula. Whether the 2014 formula still applies is unresolved.",
+   "relations": [
+    {
+     "type": "based_on_superseded_plan",
+     "target": "LC-24-2004",
+     "evidence": {
+      "source_text": "SAPL norma 171 (OCR)",
+      "quote": "icação do instrumento Hi urbanístico previsto nos arts. 46 a 50 da Lei Complementar Municipal nº | 24/2004 —- Plano Diretor do Município de Olinda. | Art. 3º - Para efeito desta Lei, solo criado é a soma das áreas | das lajes de piso de uma edificação que"
+     }
+    },
+    {
+     "type": "related",
+     "target": "LC-54-2020",
+     "provisions": "arts. 131-136",
+     "evidence": {
+      "source_text": "AMUPE act 5906EAFC (gazette HTML)",
+      "quote": "exceder a permitida pelo coeficiente de aproveitamento básico da zona onde o lote da edificação se encontra. Art. 135 Os valores devidos como contrapartida pela outorga onerosa do direito de construir deverão ser quitados antes da emissão do alvará de construção. A"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-5916-2014",
+   "sapl_id": 173,
+   "title": "Lei Ordinária nº 5.916, de 30 de dezembro de 2014",
+   "ementa": "Regulamenta a edificação e utilização compulsórias do solo urbano não edificado, subutilizado ou não utilizado, o IPTU progressivo no tempo e a desapropriação com pagamento em títulos, previstos no Estatuto da Cidade e na Lei Complementar Municipal nº 26/2004 e suas alterações, e dá outras providências.",
+   "sapl_date": "2014-12-30",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/173",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2014/173/lei59162014.pdf",
+   "topic": "Parcelamento, edificação e utilização compulsórios / IPTU progressivo",
+   "text_status": "OCR (scan)",
+   "status": "needs_legal_review",
+   "status_reason": "Not read in detail; written under old Plano Diretor."
+  },
+  {
+   "key": "LEI-5953-2015",
+   "sapl_id": 110,
+   "title": "Lei Ordinária nº 5.953, de 28 de outubro de 2015",
+   "ementa": "Regulamenta o Estudo de Impacto de Vizinhança, o Relatório de Impacto de Vizinhança e a Audiência Pública sobre Impacto de Vizinhança no Município de Olinda, e dá outras providências.",
+   "sapl_date": "2015-10-28",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/110",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2015/110/lei59532015.pdf",
+   "topic": "Estudo de Impacto de Vizinhança (EIV/RIV)",
+   "text_status": "OCR (scan, noisy)",
+   "status": "needs_legal_review",
+   "status_reason": "Cites LC 26/2004 (old Plano Diretor, as read by OCR) and Lei 5.631/2008. Not checked against LC 54/2020.",
+   "relations": [
+    {
+     "type": "references",
+     "target": "LEI-5631-2008",
+     "evidence": {
+      "source_text": "SAPL norma 110 (OCR)",
+      "quote": "ada pela Lei Complementar Municipal nº 032/2008, que dispõe sobre o Plano Diretor de Olinda, na Lei Municipal 5631/2008, que dispõe sobre uso, ocupação e parcelamento do solo em Olinda e na Lei Federal n. º 10.257/2001, que trata"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LC-13-2002",
+   "sapl_id": null,
+   "title": "Lei Complementar nº 13/2002 - Código de Obras e Edificações do Município de Olinda",
+   "ementa": null,
+   "sapl_date": null,
+   "sapl_url": null,
+   "pdf": null,
+   "topic": "Building code",
+   "text_status": "UNOFFICIAL copy (text layer): https://www.upenet.com.br/concursos/24_Olinda/Complementos/C%C3%B3digo_de_Obras_do_Munic%C3%ADpio_de_Olinda.pdf (exam board PDF, 64 pages, saved locally). Not in SAPL.",
+   "dates": {
+    "camara_date": "2002-06-18",
+    "camara_date_basis": "copy ends 'Casa Bernardo Vieira de Melo, em 18 de junho de 2002'",
+    "sanction_date": "2002-12-30",
+    "sanction_basis": "LC 62/2023 (OCR) calls it 'Lei Complementar Municipal nº 013/2002, de 30 de dezembro de 2002'; not seen in the base text"
+   },
+   "effective_date": null,
+   "effective_basis": "publication date not found",
+   "status": "needs_legal_review",
+   "status_reason": "Base text obtained only from an unofficial copy that matches the pre-2023 wording (art. 176 pre-LC 62, art. 124 without 124-A). Official source and any amendments between 2002 and 2023 not verified. The 18 Jun / 30 Dec date difference is Câmara date vs sanction date (same pattern as LC 54/2020).",
+   "current_text_overrides": [
+    {
+     "article": "176",
+     "replaced_by": "LC-62-2023",
+     "note": "validity changed from 'cada exercício fiscal' to 3 years",
+     "evidence_old": {
+      "source_text": "UNOFFICIAL copy of LC 13/2002 (upenet.com.br concurso PDF)",
+      "quote": "dade exigir VIII - Estudo de impacto de vizinhança para os casos previstos, na Lei de Uso e Ocupação do Solo. Art. 176 - A licença de localização e funcionamento, é de validade para cada exercício fiscal, podendo ser renovada, desde que atendidos os critérios e requisito"
+     }
+    },
+    {
+     "article": "124-A",
+     "added_by": "LC-61-2023",
+     "note": "new guarita rules added after art. 124",
+     "evidence_old": {
+      "source_text": "UNOFFICIAL copy of LC 13/2002 (upenet.com.br concurso PDF)",
+      "quote": "ficados. Art. 123 - Será exigida zeladoria em todas as edificações que possuam mais de 16 unidades autônomas. Art. 124 - As guaritas deverão observar as seguintes condições: I - poderão ser construídas nas áreas \"non aedificandi\" das edificaç"
+     }
+    }
+   ],
+   "relations": [
+    {
+     "type": "amended_by",
+     "target": "LC-61-2023",
+     "provisions": "adds art. 124-A",
+     "evidence": {
+      "source_text": "SAPL norma 1837 (OCR)",
+      "quote": "Municipal de Olinda & Patrimônio Natural e Cultural da Humanidade LEI COMPLEMENTAR Nº 061 12023 Acrescenta o art. 124-A à Lei Complementar Municipal nº 13, de 18 de junho de 2002 que regula as atividades de edificações e instalaç"
+     }
+    },
+    {
+     "type": "amended_by",
+     "target": "LC-62-2023",
+     "provisions": "art. 176",
+     "evidence": {
+      "source_text": "SAPL norma 1838 (OCR)",
+      "quote": "s providências. Art. 2º. O artigo 176, da Lei Complementar Municipal nº 013/2002, de 30 de dezembro de 2002 - Código de Obras do Município de Olinda, passa a vigorar com a seguinte redação: “Art. 176 - A licença de localização e funcionamento mio ter validad"
+     }
+    },
+    {
+     "type": "requires_compliance_with",
+     "target": "LEI-5631-2008",
+     "note": "projects must follow 'a legislação de parcelamento, uso e ocupação do solo vigente' (art. 1 §1) - the code names no law number",
+     "evidence": {
+      "source_text": "UNOFFICIAL copy of LC 13/2002 (upenet.com.br concurso PDF)",
+      "quote": "ação de projetos e execução de obras e instalações em seus aspectos técnicos estruturais e funcionais. § 1º - Todos os projetos de obras e instalações deverão estar de acordo com este Código, com a legislação de parcelamento, uso e ocupação do solo vigente, ob"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LC-61-2023",
+   "sapl_id": 1837,
+   "title": "Lei Complementar nº 61, de 23 de maio de 2023",
+   "ementa": "Acrescenta o art. 124-A à Lei Complementar municipal nº 13, de 18 de Junho de 2002, que regula as atividades de edificações e instalações no Município de Olinda.",
+   "sapl_date": "2023-05-23",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/1837",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2023/1837/lei_complementar_61_2023.pdf",
+   "topic": "Código de Obras: guaritas",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "effective_basis": "Art. 2 'na data da sua publicação'; publication date not found"
+  },
+  {
+   "key": "LC-62-2023",
+   "sapl_id": 1838,
+   "title": "Lei Complementar nº 62, de 06 de outubro de 2023",
+   "ementa": "Estabelece a extensão de prazo de validade do Alvará de funcionamento definitivo, altera a Lei Complementar nº 13 de 2002, e dá outras providências.",
+   "sapl_date": "2023-10-06",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/1838",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2023/1838/lei_complementar_62_2023.pdf",
+   "topic": "Código de Obras: validade da licença de funcionamento",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "effective_basis": "Art. 3 'na data de sua publicação'; publication date not found"
+  },
+  {
+   "key": "LEI-4849-1992",
+   "sapl_id": 1216,
+   "title": "Lei Ordinária nº 4.849, de 23 de junho de 1992",
+   "ementa": "Institui, no município de Olinda, as Zonas Especiais de Proteção Cultural de Paisagística - ZEPC e Zonas de Entorno do Sítio Histórico definindo as normas urbanísticas para estas áreas.",
+   "sapl_date": "1992-06-23",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/1216",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/1992/1216/4849.pdf",
+   "topic": "Sítio Histórico: ZEPC e zonas de entorno (normas urbanísticas)",
+   "text_status": "OCR (scan, 67 pages, not read in detail)",
+   "status": "needs_legal_review",
+   "status_reason": "PD 2020 says the Sítio Histórico parameters will come from specific legislation ('quando da sua revisão' of Lei 4.849/92). ZEPC 04-07 are 'Leg. Própria' in Anexo 6 and 'Análise Especial'. Which rules apply now is unresolved.",
+   "relations": [
+    {
+     "type": "referenced_by",
+     "target": "LC-54-2020",
+     "evidence": {
+      "source_text": "AMUPE act 5906EAFC (gazette HTML)",
+      "quote": "cial de Análise de Projetos - CEAP. Art. 87 As ZEPCs definidas nesse Plano Diretor deverão ser incorporadas à Lei Municipal nº 4.849/92 quando da sua revisão. SEÇÃO VII DOS SÍTIOS HISTÓRICOS ISOLADOS Art. 88 São definidos como sítios históricos"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-5327-2002",
+   "sapl_id": 703,
+   "title": "Lei Ordinária nº 5.327, de 09 de julho de 2002",
+   "ementa": "Dá nova redação ao art. 36 da Lei nº 4.849, de 23 de junho de 1992.",
+   "sapl_date": "2002-07-09",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/703",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2002/703/5327.pdf",
+   "topic": "Altera Lei 4.849/1992 (Sítio Histórico), art. 36",
+   "text_status": "not read (ementa only); a Word copy is in the Câmara's public Drive folder 'Leis 2002' ('lei 5327 - Dá nova Redação à Lei 4849, que regula atividades.doc')",
+   "status": "in_force_unverified",
+   "relations": [
+    {
+     "type": "amends",
+     "target": "LEI-4849-1992",
+     "provisions": "art. 36",
+     "evidence": {
+      "source_text": "SAPL ementa (not full text)",
+      "quote": "Dá nova redação ao art. 36 da Lei nº 4.849, de 23 de junho de 1992."
+     }
+    }
+   ]
+  },
+  {
+   "key": "LC-24-2004",
+   "sapl_id": null,
+   "title": "Plano Diretor de Olinda 2004 (LC 24/2004; OCR also reads 26/2004)",
+   "ementa": null,
+   "sapl_date": null,
+   "sapl_url": null,
+   "pdf": null,
+   "topic": "Old Plano Diretor",
+   "text_status": "NOT FOUND/NOT READ",
+   "status": "likely_superseded",
+   "status_reason": "Replaced by LC 54/2020 as the Plano Diretor; number itself uncertain (OCR reads 24 and 26)."
+  },
+  {
+   "key": "LEI-5710-2010",
+   "sapl_id": 400,
+   "title": "Lei Ordinária nº 5.710, de 17 de dezembro de 2010",
+   "ementa": "Institui a Zona Especial de Interesse Social de Aguazinha (ZEIS - Aguazinha), para os fins da Lei Municipal nº 5.382/2003, e admite supressão e/ou intervenção em área de Preservação - APP do polígono ora instituído.",
+   "sapl_date": "2010-12-17",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/400",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2010/400/5710.pdf",
+   "topic": "ZEIS Aguazinha",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "relations": []
+  },
+  {
+   "key": "LEI-5842-2013",
+   "sapl_id": 213,
+   "title": "Lei Ordinária nº 5.842, de 07 de novembro de 2013",
+   "ementa": "Institui a Zona de Interesse Social de Ouro Preto (ZEIS - Vila Brasília), para fins da Lei Municipal nº 5.382/2003, e admite supressão e/ou intervenção em área de preservação - APP do polígono ora instituído.",
+   "sapl_date": "2013-11-07",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/213",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2013/213/lei58422013.pdf",
+   "topic": "ZEIS Vila Brasília",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "relations": [
+    {
+     "type": "applies",
+     "target": "LEI-5631-2008",
+     "evidence": {
+      "source_text": "SAPL norma 213 (OCR)",
+      "quote": "se interliga com as lagoas de Jardim Brasil, em conformidade com o disposto no art. 127, da Lei Municipal nº 5.631/2008 | (Lei de Uso, Ocupação e Parcelamento do Solo Urbano) e o Parecer da | Diretoria de Controle Urbano da Secre"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-5867-2014",
+   "sapl_id": 132,
+   "title": "Lei Ordinária nº 5.867, de 01 de abril de 2014",
+   "ementa": "Institui a Zona Especial de Interesse Social de Vila do Tetra (ZEIS - Vila do Tetra), para fins da Lei Municipal nº 5.382/2003, e admite supressão e/ou intervenção em área de Preservação - APP do polígono ora instituído.",
+   "sapl_date": "2014-04-01",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/132",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2014/132/lei58672014.pdf",
+   "topic": "ZEIS Vila do Tetra",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "relations": [
+    {
+     "type": "applies",
+     "target": "LEI-5631-2008",
+     "evidence": {
+      "source_text": "SAPL norma 132 (OCR)",
+      "quote": "H 50,00m da margem esquerda do Rio Beberibe, em conformidade com o disposto no art. 127 da | Lei Municipal nº 5.631/2008 (Lei de Uso, Ocupação e Parcelamento do Solo Urbano) e com o | nt, Parecer Técnico nº 006/2013, do Departamen"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-5987-2016",
+   "sapl_id": 81,
+   "title": "Lei Ordinária nº 5.987, de 30 de dezembro de 2016",
+   "ementa": "Institui a Zona Especial de Interesse Social de Caenga (ZEIS - Caenga), para fins da Lei Municipal nº 5.382/2003, e admite supressão e/ou intervenção em área de Preservação - APP do polígono ora instituído.",
+   "sapl_date": "2016-12-30",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/81",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2016/81/lei59872016.pdf",
+   "topic": "ZEIS Caenga",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "relations": [
+    {
+     "type": "applies",
+     "target": "LEI-5631-2008",
+     "evidence": {
+      "source_text": "SAPL norma 81 (OCR)",
+      "quote": "al e Cultural da Humanidade Riacho Lava Tripa, em conformidade com o disposto no art. 127 da Lei Municipal nº 5.631/2008 (Lei de Uso, Ocupação e Parcelamento do Solo Urbano). Art. 3º - O Poder Executivo adotará nos termos, condiçõ"
+     }
+    }
+   ]
+  },
+  {
+   "key": "LEI-6011-2017",
+   "sapl_id": 45,
+   "title": "Lei Ordinária nº 6.011, de 20 de setembro de 2017",
+   "ementa": "Institui a Zona Especial de Interesse Social de Passarinho (ZEIS - Passarinho), para fins da Lei Municipal nº 5.382/2003, e admite supressão e/ou intervenção em área de preservação - APP do polígono ora instituído.",
+   "sapl_date": "2017-09-20",
+   "sapl_url": "https://sapl.olinda.pe.leg.br/norma/45",
+   "pdf": "http://sapl.olinda.pe.leg.br/media/sapl/public/normajuridica/2017/45/lei_6011_2017.pdf",
+   "topic": "ZEIS Passarinho",
+   "text_status": "OCR (scan)",
+   "status": "in_force_unverified",
+   "relations": [
+    {
+     "type": "applies",
+     "target": "LEI-5631-2008",
+     "evidence": {
+      "source_text": "SAPL norma 45 (OCR)",
+      "quote": "a 50,00m da margem pertinente do Rio Beberibe, em conformidade com o disposto no art. 127 da Lei Municipal nº 5.631/2008 (Lei de Uso, Ocupação e Parcelamento do Solo Urbano). Ny Rua 15 de novembro, nº 93, Varadouro Olinda — PE. CE"
+     }
+    }
+   ]
+  }
+ ]
+}

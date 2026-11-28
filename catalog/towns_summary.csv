@@ -1,0 +1,186 @@
+ibge_code,name,tier,sources,norms,urban_planning_norms,has_plano_diretor,has_uso_ocupacao_solo,has_codigo_obras_edificacoes,has_instrumentos_urbanisticos,has_licenciamento,catalog_built
+2600054,Abreu e Lima,none,none,0,0,False,False,False,False,False,False
+2600104,Afogados da Ingazeira,C,AMUPE,5,1,False,False,True,False,False,True
+2600203,Afrânio,C,AMUPE,5,3,False,True,False,True,False,True
+2600302,Agrestina,A,AMUPE+SAPL,1097,146,True,True,True,False,True,True
+2600401,Água Preta,A,AMUPE,58,5,True,True,True,False,True,True
+2600500,Águas Belas,C,AMUPE,1,0,False,False,False,False,False,True
+2600609,Alagoinha,C,AMUPE,1,0,False,False,False,False,False,True
+2600708,Aliança,C,AMUPE,8,0,False,False,False,False,False,True
+2600807,Altinho,B,AMUPE,11,1,False,True,False,False,False,True
+2600906,Amaraji,A,AMUPE+SAPL,50,2,False,False,True,True,False,True
+2601003,Angelim,A,AMUPE,53,14,False,True,True,True,True,True
+2601052,Araçoiaba,C,AMUPE,5,0,False,False,False,False,False,True
+2601102,Araripina,A,AMUPE+SAPL,2405,92,True,True,True,True,True,True
+2601201,Arcoverde,A,AMUPE,67,14,True,True,True,False,False,True
+2601300,Barra de Guabiraba,A,AMUPE,40,7,False,True,True,True,True,True
+2601409,Barreiros,none,none,0,0,False,False,False,False,False,False
+2601508,Belém de Maria,C,AMUPE,9,0,False,False,False,False,False,True
+2601607,Belém do São Francisco,C,AMUPE,4,0,False,False,False,False,False,True
+2601706,Belo Jardim,A,AMUPE+SAPL,3980,51,True,True,True,True,True,True
+2601805,Betânia,A,AMUPE+SAPL,309,17,True,True,True,True,False,True
+2601904,Bezerros,A,AMUPE+SAPL,129,2,False,True,False,False,False,True
+2602001,Bodocó,none,none,0,0,False,False,False,False,False,False
+2602100,Bom Conselho,none,none,0,0,False,False,False,False,False,False
+2602209,Bom Jardim,A,AMUPE,106,14,False,True,True,True,True,True
+2602308,Bonito,A,AMUPE+SAPL,468,81,True,True,True,True,True,True
+2602407,Brejão,C,AMUPE,1,0,False,False,False,False,False,True
+2602506,Brejinho,B,AMUPE,17,2,False,True,False,False,False,True
+2602605,Brejo da Madre de Deus,A,AMUPE,37,12,True,True,True,True,True,True
+2602704,Buenos Aires,C,AMUPE,2,2,False,False,True,False,False,True
+2602803,Buíque,B,SITE-LINK,17,0,False,False,False,False,False,True
+2602902,Cabo de Santo Agostinho,A,AMUPE+SAPL,3915,541,True,True,True,True,True,True
+2603009,Cabrobó,A,SAPL,485,15,False,True,False,False,False,True
+2603108,Cachoeirinha,C,AMUPE+SAPL,5,1,False,False,True,False,False,True
+2603207,Caetés,C,AMUPE,3,0,False,False,False,False,False,True
+2603306,Calçado,B,SITE-LINK,16,0,False,False,False,False,False,True
+2603405,Calumbi,B,AMUPE,11,0,False,False,False,False,False,True
+2603454,Camaragibe,A,AMUPE,127,23,True,True,True,True,False,True
+2603504,Camocim de São Félix,A,AMUPE,44,23,False,True,True,True,False,True
+2603603,Camutanga,none,none,0,0,False,False,False,False,False,False
+2603702,Canhotinho,C,AMUPE,1,0,False,False,False,False,False,True
+2603801,Capoeiras,C,AMUPE,6,4,False,True,True,True,False,True
+2603900,Carnaíba,A,AMUPE,179,13,True,True,True,True,False,True
+2603926,Carnaubeira da Penha,C,AMUPE,2,0,False,False,False,False,False,True
+2604007,Carpina,A,AMUPE+SAPL,179,23,False,True,True,False,False,True
+2604106,Caruaru,A,SAPL,9779,104,True,True,True,True,True,True
+2604155,Casinhas,A,AMUPE,39,6,True,True,True,False,False,True
+2604205,Catende,C,AMUPE,2,0,False,False,False,False,False,True
+2604304,Cedro,B,AMUPE,19,1,False,True,False,False,False,True
+2604403,Chã de Alegria,none,none,0,0,False,False,False,False,False,False
+2604502,Chã Grande,A,AMUPE+SAPL,176,2,True,True,False,False,False,True
+2604601,Condado,A,AMUPE,38,7,False,True,True,False,False,True
+2604700,Correntes,C,AMUPE,3,0,False,False,False,False,False,True
+2604809,Cortês,A,AMUPE,38,8,True,True,True,True,False,True
+2604908,Cumaru,B,AMUPE,12,0,False,False,False,False,False,True
+2605004,Cupira,A,AMUPE+SAPL,265,5,False,True,True,False,False,True
+2605103,Custódia,A,AMUPE+SAPL,529,142,False,True,True,True,False,True
+2605152,Dormentes,B,AMUPE,20,2,False,True,True,False,False,True
+2605202,Escada,A,AMUPE,192,50,True,True,True,True,True,True
+2605301,Exu,A,AMUPE,110,14,True,True,True,True,True,True
+2605400,Feira Nova,C,AMUPE,9,7,False,True,True,True,True,True
+2605459,Fernando de Noronha,none,none,0,0,False,False,False,False,False,False
+2605509,Ferreiros,A,AMUPE,86,17,False,True,False,False,True,True
+2605608,Flores,A,AMUPE+SAPL,359,11,True,True,True,False,False,True
+2605707,Floresta,A,AMUPE+SAPL,1521,37,True,True,True,True,True,True
+2605806,Frei Miguelinho,none,none,0,0,False,False,False,False,False,False
+2605905,Gameleira,A,AMUPE,73,7,False,True,True,True,False,True
+2606002,Garanhuns,A,AMUPE,700,283,True,True,True,True,True,True
+2606101,Glória do Goitá,C,AMUPE,5,2,False,False,False,True,False,True
+2606200,Goiana,A,SAPL,736,18,True,True,True,True,True,True
+2606309,Granito,A,AMUPE+SAPL,131,14,True,True,True,True,True,True
+2606408,Gravatá,A,AMUPE+SAPL,176,20,True,True,True,True,True,True
+2606507,Iati,A,AMUPE,46,7,False,True,True,False,False,True
+2606606,Ibimirim,A,AMUPE,55,4,False,True,False,False,True,True
+2606705,Ibirajuba,A,AMUPE+SAPL,171,3,False,True,True,False,False,True
+2606804,Igarassu,A,AMUPE+SAPL,3256,109,True,True,True,True,True,True
+2606903,Iguaracy,A,AMUPE,120,17,False,True,True,False,False,True
+2607000,Inajá,none,none,0,0,False,False,False,False,False,False
+2607109,Ingazeira,A,AMUPE,148,9,True,True,True,False,False,True
+2607208,Ipojuca,none,none,0,0,False,False,False,False,False,False
+2607307,Ipubi,C,AMUPE,1,0,False,False,False,False,False,True
+2607406,Itacuruba,none,none,0,0,False,False,False,False,False,False
+2607505,Itaíba,A,AMUPE,66,9,True,True,False,True,False,True
+2607604,Ilha de Itamaracá,A,AMUPE,34,16,True,True,True,True,False,True
+2607653,Itambé,B,SITE-LINK,13,0,False,False,False,False,False,True
+2607703,Itapetim,B,AMUPE,15,0,False,False,False,False,False,True
+2607752,Itapissuma,none,none,0,0,False,False,False,False,False,False
+2607802,Itaquitinga,C,AMUPE,2,0,False,False,False,False,False,True
+2607901,Jaboatão dos Guararapes,A,DIARIO-JABOATAO,332,314,True,True,True,True,True,True
+2607950,Jaqueira,B,AMUPE,18,3,True,True,True,False,False,True
+2608008,Jataúba,A,AMUPE,66,22,True,True,True,True,True,True
+2608057,Jatobá,A,AMUPE+SAPL,658,5,False,True,True,True,True,True
+2608107,João Alfredo,B,AMUPE,15,6,True,True,True,False,True,True
+2608206,Joaquim Nabuco,C,AMUPE,3,0,False,False,False,False,False,True
+2608255,Jucati,none,none,0,0,False,False,False,False,False,False
+2608305,Jupi,C,AMUPE,6,2,False,True,True,False,False,True
+2608404,Jurema,A,AMUPE+SAPL,329,6,True,True,False,False,False,True
+2608453,Lagoa do Carro,A,SAPL,480,17,True,True,True,False,False,True
+2608503,Lagoa de Itaenga,none,none,0,0,False,False,False,False,False,False
+2608602,Lagoa do Ouro,B,AMUPE,10,1,False,True,False,False,False,True
+2608701,Lagoa dos Gatos,A,AMUPE+SAPL,175,3,False,True,True,True,False,True
+2608750,Lagoa Grande,A,AMUPE,85,25,True,True,True,True,True,True
+2608800,Lajedo,C,AMUPE,2,1,False,True,False,False,False,True
+2608909,Limoeiro,A,AMUPE,48,6,True,True,True,False,False,True
+2609006,Macaparana,C,AMUPE,6,1,False,True,False,False,False,True
+2609105,Machados,A,AMUPE+SAPL,884,5,True,True,True,True,False,True
+2609154,Manari,C,AMUPE,1,0,False,False,False,False,False,True
+2609204,Maraial,A,AMUPE+SAPL,458,9,False,True,True,True,True,True
+2609303,Mirandiba,A,AMUPE,54,7,False,True,True,False,True,True
+2609402,Moreno,A,AMUPE+SAPL,156,92,True,True,True,True,True,True
+2609501,Nazaré da Mata,C,AMUPE,4,1,False,True,False,False,False,True
+2609600,Olinda,A,AMUPE+SAPL,2170,227,True,True,True,True,True,True
+2609709,Orobó,C,AMUPE,2,1,True,False,False,False,False,True
+2609808,Orocó,B,AMUPE,11,0,False,False,False,False,False,True
+2609907,Ouricuri,A,AMUPE+SAPL,242,7,True,True,True,False,False,True
+2610004,Palmares,A,AMUPE,191,68,True,True,True,True,True,True
+2610103,Palmeirina,C,AMUPE,1,0,False,False,False,False,False,True
+2610202,Panelas,A,AMUPE,45,3,False,True,False,False,False,True
+2610301,Paranatama,A,AMUPE,95,16,True,True,True,True,True,True
+2610400,Parnamirim,C,AMUPE+SAPL,5,0,False,False,False,False,False,True
+2610509,Passira,A,AMUPE,59,12,False,True,True,True,False,True
+2610608,Paudalho,A,AMUPE,275,84,True,True,True,True,True,True
+2610707,Paulista,A,AMUPE,87,35,True,True,True,True,True,True
+2610806,Pedra,B,AMUPE,29,9,True,True,True,False,True,True
+2610905,Pesqueira,A,AMUPE,47,12,True,True,True,True,False,True
+2611002,Petrolândia,C,AMUPE,3,4,True,True,True,False,True,True
+2611101,Petrolina,A,PREFEITURA-SITE,148,8,False,True,True,False,False,True
+2611200,Poção,C,AMUPE,2,0,False,False,False,False,False,True
+2611309,Pombos,B,AMUPE,16,10,False,True,True,False,False,True
+2611408,Primavera,A,AMUPE+SAPL,102,1,False,False,True,False,False,True
+2611507,Quipapá,B,AMUPE,11,2,True,False,True,False,False,True
+2611533,Quixaba,A,AMUPE,82,13,True,True,True,True,True,True
+2611606,Recife,A,LEGIS,7842,437,True,True,True,True,True,True
+2611705,Riacho das Almas,A,AMUPE+SAPL,316,19,True,True,True,False,True,True
+2611804,Ribeirão,A,AMUPE+SAPL,680,16,True,True,False,True,False,True
+2611903,Rio Formoso,C,AMUPE,6,1,False,False,True,False,False,True
+2612000,Sairé,B,AMUPE,15,6,False,True,True,False,False,True
+2612109,Salgadinho,C,AMUPE,1,0,False,False,False,False,False,True
+2612208,Salgueiro,A,AMUPE+SAPL,260,43,True,True,True,True,True,True
+2612307,Saloá,B,AMUPE,14,1,False,False,False,True,False,True
+2612406,Sanharó,A,AMUPE,54,13,True,True,True,True,True,True
+2612455,Santa Cruz,B,SAPL,21,0,False,False,False,False,False,True
+2612471,Santa Cruz da Baixa Verde,C,AMUPE,4,0,False,False,False,False,False,True
+2612505,Santa Cruz do Capibaribe,A,SAPL,4044,153,True,True,True,True,True,True
+2612554,Santa Filomena,A,AMUPE,77,18,False,True,True,True,True,True
+2612604,Santa Maria da Boa Vista,A,AMUPE,112,22,True,True,True,True,True,True
+2612703,Santa Maria do Cambucá,none,none,0,0,False,False,False,False,False,False
+2612802,Santa Terezinha,A,AMUPE,30,7,True,True,True,True,False,True
+2612901,São Benedito do Sul,A,AMUPE+SAPL,88,3,False,True,False,False,False,True
+2613008,São Bento do Una,B,AMUPE,19,4,False,True,False,False,False,True
+2613107,São Caitano,A,SAPL,422,49,False,True,False,False,False,True
+2613206,São João,B,AMUPE,27,6,True,True,True,False,False,True
+2613305,São Joaquim do Monte,B,AMUPE,11,2,True,True,False,False,False,True
+2613404,São José da Coroa Grande,B,AMUPE,17,2,False,True,True,False,False,True
+2613503,São José do Belmonte,A,AMUPE,58,10,True,True,True,True,True,True
+2613602,São José do Egito,B,AMUPE,21,4,False,True,False,False,False,True
+2613701,São Lourenço da Mata,A,AMUPE+SAPL,1497,141,True,True,True,True,True,True
+2613800,São Vicente Férrer,C,AMUPE,5,1,False,True,False,False,False,True
+2613909,Serra Talhada,A,SAPL,1035,92,False,True,True,True,False,True
+2614006,Serrita,C,AMUPE,1,0,False,False,False,False,False,True
+2614105,Sertânia,A,AMUPE+SAPL,928,23,True,True,True,True,False,True
+2614204,Sirinhaém,B,AMUPE,15,2,False,True,False,False,False,True
+2614303,Moreilândia,C,AMUPE,2,1,False,False,True,False,False,True
+2614402,Solidão,A,AMUPE,56,4,True,True,True,False,False,True
+2614501,Surubim,A,AMUPE+SAPL,448,7,True,True,False,True,False,True
+2614600,Tabira,B,AMUPE,24,4,True,True,True,True,False,True
+2614709,Tacaimbó,A,AMUPE+SAPL,625,12,True,True,True,True,False,True
+2614808,Tacaratu,C,AMUPE,5,1,False,True,False,False,False,True
+2614857,Tamandaré,A,AMUPE,38,17,True,True,True,True,True,True
+2615003,Taquaritinga do Norte,A,AMUPE+SAPL,337,56,True,True,True,True,False,True
+2615102,Terezinha,C,AMUPE,1,1,False,True,False,False,False,True
+2615201,Terra Nova,A,AMUPE,143,14,True,True,True,True,True,True
+2615300,Timbaúba,A,AMUPE+SAPL,186,9,True,True,False,True,False,True
+2615409,Toritama,A,AMUPE+SAPL,553,108,True,True,True,True,True,True
+2615508,Tracunhaém,A,AMUPE+SAPL,90,3,False,True,False,False,False,True
+2615607,Trindade,A,AMUPE+SAPL,1334,24,True,True,True,True,True,True
+2615706,Triunfo,A,AMUPE,279,15,True,True,True,True,False,True
+2615805,Tupanatinga,A,AMUPE,105,16,True,True,True,False,True,True
+2615904,Tuparetama,C,AMUPE,9,0,False,False,False,False,False,True
+2616001,Venturosa,A,AMUPE,112,16,True,True,True,True,False,True
+2616100,Verdejante,C,AMUPE,2,0,False,False,False,False,False,True
+2616183,Vertente do Lério,B,AMUPE,11,0,False,False,False,False,False,True
+2616209,Vertentes,A,SAPL,222,7,True,True,True,True,False,True
+2616308,Vicência,C,AMUPE+SAPL,7,3,False,True,True,True,False,True
+2616407,Vitória de Santo Antão,A,AMUPE,83,17,True,True,True,True,True,True
+2616506,Xexéu,B,AMUPE,14,1,False,True,False,False,False,True
