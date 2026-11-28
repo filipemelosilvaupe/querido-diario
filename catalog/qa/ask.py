@@ -15,8 +15,14 @@ def detect_town(q):
     for ib,name in TOWNS.items():
         if " "+norm(name)+" " in nq and (best is None or len(name)>len(best[1])): best=(ib,name)
     return best
+SYN={"altura":["gabarito","pavimentos","pavimento"],"alturas":["gabarito","pavimentos"],"andares":["pavimentos","gabarito"],"construcao":["edificacao","edificacoes"],"construir":["edificacao","edificacoes"],
+     "recuo":["afastamento"],"recuos":["afastamentos"],"vagas":["estacionamento"],"terreno":["lote"],"licenca":["alvara"],"aproveitamento":["coeficiente"],"ocupacao":["ocupacao","taxa"]}
+def expand(terms):
+    out=list(terms)
+    for t in terms: out+=SYN.get(t,[])
+    return list(dict.fromkeys(out))
 def search(q,ibge=None,k=10):
-    terms=[t for t in norm(q).split() if t not in STOP and len(t)>1]
+    terms=expand([t for t in norm(q).split() if t not in STOP and len(t)>1])
     if not terms: return []
     fts=" OR ".join(f'"{t}"' for t in dict.fromkeys(terms))
     sql="SELECT c.rowid,m.town,m.label,m.year,m.status,m.source_url,m.text_status,m.amended_by,m.kind,bm25(chunks) s,c.body FROM chunks c JOIN meta m ON m.rowid=c.rowid WHERE chunks MATCH ?"

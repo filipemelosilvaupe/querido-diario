@@ -2,7 +2,7 @@
 
   ANTHROPIC_API_KEY  -> provider "anthropic"   default model: claude-haiku-5-5   (QA_MODEL_ANTHROPIC)
   OPENAI_API_KEY     -> provider "openai"      default model: gpt-4o-mini        (QA_MODEL_OPENAI)
-  GEMINI_API_KEY     -> provider "gemini"      default model: gemini-2.0-flash   (QA_MODEL_GEMINI)   (GOOGLE_API_KEY also works)
+  GEMINI_API_KEY     -> provider "gemini"      default model: gemini-3.8-flash   (QA_MODEL_GEMINI)   (GOOGLE_API_KEY also works)
 
 Model names change often: check your provider's current list and set the QA_MODEL_* variable if a default is retired.
 Put the keys in catalog/.env (see catalog/.env.example) or export them in your shell.
@@ -23,7 +23,7 @@ def load_env_file(path):
 _HERE=os.path.dirname(os.path.abspath(__file__))
 load_env_file(os.path.join(_HERE,"..",".env"))   # catalog/.env (ignored by git)
 
-DEFAULT_MODELS={"anthropic":"claude-haiku-5-5","openai":"gpt-4o-mini","gemini":"gemini-2.0-flash"}
+DEFAULT_MODELS={"anthropic":"claude-haiku-5-5","openai":"gpt-4o-mini","gemini":"gemini-3.8-flash"}
 KEY_VARS={"anthropic":["ANTHROPIC_API_KEY"],"openai":["OPENAI_API_KEY"],"gemini":["GEMINI_API_KEY","GOOGLE_API_KEY"]}
 
 def api_key(provider):
@@ -71,3 +71,23 @@ def complete(system,user,provider=None,model=None,max_tokens=1200,opener=urllib.
     model=model or os.environ.get(f"QA_MODEL_{provider.upper()}") or os.environ.get("QA_MODEL") or DEFAULT_MODELS[provider]
     url,headers,body=build_request(provider,system,user,model,max_tokens)
     return parse_response(provider,_post(url,headers,body,opener=opener)),provider,model
+
+
+def list_models(provider):
+    """Names of the models your key can use (so you can set QA_MODEL_* when a default is retired)."""
+    key=api_key(provider)
+    if not key: raise ValueError(f"no API key for {provider}")
+    urls={"anthropic":("https://api.anthropic.com/v1/models?limit=100",{"x-api-key":key,"anthropic-version":"2023-06-01"}),
+          "openai":("https://api.openai.com/v1/models",{"Authorization":f"Bearer {key}"}),
+          "gemini":("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{"x-goog-api-key":key})}
+    url,headers=urls[provider]
+    req=urllib.request.Request(url,headers=headers)
+    with urllib.request.urlopen(req,timeout=60) as r: data=json.loads(r.read())
+    if provider=="gemini": return [m["name"].removeprefix("models/") for m in data.get("models",[]) if "generateContent" in m.get("supportedGenerationMethods",[])]
+    return [m["id"] for m in data.get("data",[])]
+
+if __name__=="__main__":
+    import sys
+    for p in (sys.argv[1:] or available()):
+        try: print(p+":",", ".join(sorted(list_models(p))))
+        except Exception as e: print(p+": error",e)
