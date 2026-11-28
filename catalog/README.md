@@ -7,6 +7,7 @@ source links, plus a small prototype that answers questions from it. Nothing her
 | File | What it is |
 |---|---|
 | `coverage.csv` | One row per municipality (185): sites, gazette source, spider, status |
+| `norms.jsonl.gz` | The catalog itself: 62,522 norms (18 MB compressed, 96 MB unpacked). Regenerate with the scripts; re-commit only at milestones, each version adds ~18 MB to history |
 | `towns_summary.csv` | Per town: catalog tier (A 30+ norms, B 10-29, C 1-9, none), sources, urban-topic flags |
 | `key_laws.csv` | Base and amending laws on Plano Diretor, land use, building code, urban instruments |
 | `review_queue.csv` | 1,428 AMUPE acts whose town was uncertain. Not in the catalog; a person decides |
@@ -15,7 +16,7 @@ source links, plus a small prototype that answers questions from it. Nothing her
 | `qa/` | Prototype question answering (see `qa/README.md`) |
 
 ## What is NOT committed (`data/`, regenerated; about 400 MB)
-- `data/norms.jsonl` (96 MB): 62,522 norms with town, type, number, year, ementa, topics, source URLs, status,
+- `data/norms.jsonl` (96 MB, same content as the committed `norms.jsonl.gz`): 62,522 norms with town, type, number, year, ementa, topics, source URLs, status,
   amend/repeal relations with a quote. Text only for 3,032 norms.
 - `data/leg/`: raw downloads (AMUPE acts per day, SAPL metadata, Recife LEGIS laws, Jaboatão acts, OCR output).
 - `data/index.db`: the search index used by `qa/`.
@@ -30,7 +31,9 @@ uv run --project ../../querido_diario_raspadores --with requests python ../scrip
 # build
 python3 ../scripts/build_catalog.py && python3 ../scripts/key_laws.py
 cd ../qa && python3 build_index.py
+gzip -9 -c ../data/norms.jsonl > ../norms.jsonl.gz   # refresh the committed copy
 ```
+A fresh clone can skip the fetching: `qa/build_index.py` reads `norms.jsonl.gz` when `data/norms.jsonl` is missing.
 OCR needs Tesseract with Portuguese (`brew install tesseract tesseract-lang`); see `scripts/ocr_run.py`.
 
 ## Sources

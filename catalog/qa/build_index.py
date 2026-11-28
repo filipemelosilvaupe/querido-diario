@@ -16,7 +16,9 @@ def split(text,max_chars=1800):
     if cur.strip(): out.append(cur)
     return out
 n=0;rid=0
-for l in open(f"{DATA}/norms.jsonl"):
+import gzip
+_f=f"{DATA}/norms.jsonl"
+for l in (open(_f,encoding="utf-8") if os.path.exists(_f) else gzip.open(os.path.join(HERE,"..","norms.jsonl.gz"),"rt",encoding="utf-8")):
     r=json.loads(l);label=f"{r['type_label']} nº {r['number']}/{r['year']}"
     src=r["sources"][0];ab="; ".join(a["by"]+(" (parcial)" if a["partial"] else "")+f" [{a['action']}]" for a in r.get("affected_by",[]))
     texts=split(r["text"]) if r.get("text") else [r.get("ementa") or ""]

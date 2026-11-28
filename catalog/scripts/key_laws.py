@@ -11,7 +11,9 @@ CATS=collections.OrderedDict([
 ])
 EX=re.compile(r"^\s*(?:DESAFETA|DENOMINA|D[ÁA] (?:O )?NOME|AUTORIZA|ABRE|CONCEDE|DECLARA|RECONHECE|INSTITUI O DIA)")
 ALT=re.compile(r"^\s*(?:ALTERA|MODIFICA|ACRESCENTA|D[ÁA] NOVA REDA|REVOGA|ALTERAM|INTRODUZ|PRORROGA|SUSPENDE)")
-N=[json.loads(l) for l in open(f"{DATA}/norms.jsonl")]
+import gzip,os
+_f=f"{DATA}/norms.jsonl"
+N=[json.loads(l) for l in (open(_f,encoding="utf-8") if os.path.exists(_f) else gzip.open(str(CAT/"norms.jsonl.gz"),"rt",encoding="utf-8"))]
 rows=[]
 for n in N:
     e=up(n["ementa"]);
