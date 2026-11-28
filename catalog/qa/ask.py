@@ -1,7 +1,8 @@
 """Ask a question about a Pernambuco town's urban-planning rules, answered only from the catalog.
 
   python3 ask.py "Qual o gabarito máximo na ZVE 02 em Olinda?"            # prints sources + the prompt (no LLM)
-  ANTHROPIC_API_KEY=... python3 ask.py "..." --llm                          # asks Claude (needs `pip install anthropic`)
+  ANTHROPIC_API_KEY=... python3 ask.py "..." --llm                          # asks an LLM (Anthropic, OpenAI or Gemini key)
+  python3 ask.py "..." --provider=openai                                    # force one provider
 """
 import os,re,sys,sqlite3,unicodedata,json
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -32,22 +33,25 @@ REGRAS:
 5. Avise quando a fonte for OCR (números podem estar errados) ou só a ementa (texto não lido).
 6. Nada aqui foi verificado por uma pessoa. Diga que a resposta é uma pista a conferir, não parecer jurídico.
 7. Se faltar a zona do terreno (o mapa de zoneamento não está nos dados), diga isso."""
-def build_prompt(q,rows):
+def build_messages(q,rows):
     ctx=[]
     for i,r in enumerate(rows,1):
         _,town,label,year,status,url,tstat,amended,kind,s,body=r
         flag=f" | STATUS: {status}" + (f" | ALTERADA/REVOGADA POR: {amended}" if amended else "")
         ctx.append(f"[{i}] {town} — {label}{flag} | texto: {tstat} | fonte: {url}\n{body[:1800]}")
-    return SYSTEM+"\n\nTRECHOS:\n\n"+"\n\n".join(ctx)+f"\n\nPERGUNTA: {q}\n"
+    return SYSTEM,"TRECHOS:\n\n"+"\n\n".join(ctx)+f"\n\nPERGUNTA: {q}\n"
+def build_prompt(q,rows):
+    system,user=build_messages(q,rows);return system+"\n\n"+user
 if __name__=="__main__":
     args=[a for a in sys.argv[1:] if not a.startswith("--")];q=" ".join(args)
     t=detect_town(q);rows=search(q,t[0] if t else None)
     print(f"Cidade detectada: {t[1] if t else 'nenhuma (busca em todas)'} | {len(rows)} trechos\n")
     for i,r in enumerate(rows,1): print(f"[{i}] {r[1]} — {r[2]} | {r[4]} | {r[8]} | {r[5]}")
     prompt=build_prompt(q,rows)
-    if "--llm" in sys.argv:
-        import anthropic
-        c=anthropic.Anthropic();m=c.messages.create(model=os.environ.get("QA_MODEL","claude-haiku-5-5"),max_tokens=1200,messages=[{"role":"user","content":prompt}])
-        print("\n=== RESPOSTA ===\n"+m.content[0].text)
+    if "--llm" in sys.argv or any(a.startswith("--provider") for a in sys.argv):
+        import llm
+        prov=next((a.split("=",1)[1] for a in sys.argv if a.startswith("--provider=")),None)
+        system,user=build_messages(q,rows);text,prov,model=llm.complete(system,user,provider=prov)
+        print(f"\n=== RESPOSTA ({prov}/{model}) ===\n"+text)
     else:
         open(os.path.join(HERE,"..","data","last_prompt.txt"),"w").write(prompt);print(f"\n(sem LLM) Prompt salvo em catalog/data/last_prompt.txt — cole em qualquer LLM, ou rode com --llm")

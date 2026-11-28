@@ -1,0 +1,59 @@
+"""One function, three providers. No dependencies (stdlib only). Keys come from environment variables only.
+
+  ANTHROPIC_API_KEY  -> provider "anthropic"   default model: claude-haiku-5-5   (QA_MODEL_ANTHROPIC)
+  OPENAI_API_KEY     -> provider "openai"      default model: gpt-4o-mini        (QA_MODEL_OPENAI)
+  GEMINI_API_KEY     -> provider "gemini"      default model: gemini-2.0-flash   (QA_MODEL_GEMINI)   (GOOGLE_API_KEY also works)
+
+Model names change often: check your provider's current list and set the QA_MODEL_* variable if a default is retired.
+Pick the provider with QA_PROVIDER=anthropic|openai|gemini, or let it use the first key it finds.
+"""
+import json,os,urllib.request,urllib.error
+
+DEFAULT_MODELS={"anthropic":"claude-haiku-5-5","openai":"gpt-4o-mini","gemini":"gemini-2.0-flash"}
+KEY_VARS={"anthropic":["ANTHROPIC_API_KEY"],"openai":["OPENAI_API_KEY"],"gemini":["GEMINI_API_KEY","GOOGLE_API_KEY"]}
+
+def api_key(provider):
+    for v in KEY_VARS[provider]:
+        if os.environ.get(v): return os.environ[v]
+def available():
+    return [p for p in KEY_VARS if api_key(p)]
+def pick(provider=None):
+    provider=provider or os.environ.get("QA_PROVIDER")
+    if provider:
+        if provider not in KEY_VARS: raise ValueError(f"unknown provider {provider!r}; use one of {list(KEY_VARS)}")
+        if not api_key(provider): raise ValueError(f"no API key for {provider}: set {' or '.join(KEY_VARS[provider])}")
+        return provider
+    a=available()
+    if not a: raise ValueError("no API key found: set ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY")
+    return a[0]
+def _post(url,headers,body,timeout=120,opener=urllib.request.urlopen):
+    req=urllib.request.Request(url,data=json.dumps(body).encode(),headers={"Content-Type":"application/json",**headers},method="POST")
+    try:
+        with opener(req,timeout=timeout) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{e.code} from provider: {e.read().decode(errors='replace')[:400]}") from None
+
+def build_request(provider,system,user,model,max_tokens=1200):
+    """Returns (url, headers, body). Separate from sending so it can be tested without a network."""
+    key=api_key(provider) or "KEY"
+    if provider=="anthropic":
+        return ("https://api.anthropic.com/v1/messages",{"x-api-key":key,"anthropic-version":"2023-06-01"},
+                {"model":model,"max_tokens":max_tokens,"system":system,"messages":[{"role":"user","content":user}]})
+    if provider=="openai":
+        return ("https://api.openai.com/v1/chat/completions",{"Authorization":f"Bearer {key}"},
+                {"model":model,"messages":[{"role":"system","content":system},{"role":"user","content":user}],"max_completion_tokens":max_tokens})
+    if provider=="gemini":
+        return (f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",{"x-goog-api-key":key},
+                {"systemInstruction":{"parts":[{"text":system}]},"contents":[{"role":"user","parts":[{"text":user}]}],"generationConfig":{"maxOutputTokens":max_tokens}})
+    raise ValueError(provider)
+def parse_response(provider,data):
+    if provider=="anthropic": return "".join(b.get("text","") for b in data["content"])
+    if provider=="openai": return data["choices"][0]["message"]["content"]
+    if provider=="gemini": return "".join(p.get("text","") for p in data["candidates"][0]["content"]["parts"])
+    raise ValueError(provider)
+
+def complete(system,user,provider=None,model=None,max_tokens=1200,opener=urllib.request.urlopen):
+    provider=pick(provider)
+    model=model or os.environ.get(f"QA_MODEL_{provider.upper()}") or os.environ.get("QA_MODEL") or DEFAULT_MODELS[provider]
+    url,headers,body=build_request(provider,system,user,model,max_tokens)
+    return parse_response(provider,_post(url,headers,body,opener=opener)),provider,model
