@@ -4,7 +4,7 @@
    It reads `../data/norms.jsonl`, or the committed `../norms.jsonl.gz` on a fresh clone.
 2. `python3 serve.py`         opens http://localhost:8765 (question box, sources, prompt).
    or `python3 ask.py "pergunta"` in the terminal.
-3. LLM answer, with any ONE of these keys in the environment (nothing to install; keys are never written to disk):
+3. LLM answer, with any ONE of these keys. Put it in `catalog/.env` (copy `catalog/.env.example`; git ignores `.env`) or export it in your shell. Nothing to install:
    - `ANTHROPIC_API_KEY` (default model claude-haiku-5-5)
    - `OPENAI_API_KEY` (default gpt-4o-mini)
    - `GEMINI_API_KEY` or `GOOGLE_API_KEY` (default gemini-2.0-flash)

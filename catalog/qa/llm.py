@@ -5,9 +5,23 @@
   GEMINI_API_KEY     -> provider "gemini"      default model: gemini-2.0-flash   (QA_MODEL_GEMINI)   (GOOGLE_API_KEY also works)
 
 Model names change often: check your provider's current list and set the QA_MODEL_* variable if a default is retired.
+Put the keys in catalog/.env (see catalog/.env.example) or export them in your shell.
 Pick the provider with QA_PROVIDER=anthropic|openai|gemini, or let it use the first key it finds.
 """
 import json,os,urllib.request,urllib.error
+
+def load_env_file(path):
+    """Read KEY=VALUE lines into os.environ without overriding variables that are already set."""
+    try: lines=open(path,encoding="utf-8").read().splitlines()
+    except OSError: return
+    for line in lines:
+        line=line.strip()
+        if not line or line.startswith("#") or "=" not in line: continue
+        k,v=line.split("=",1);k=k.strip().removeprefix("export ").strip();v=v.strip()
+        if len(v)>=2 and v[0]==v[-1] and v[0] in "\"'": v=v[1:-1]
+        if k and v: os.environ.setdefault(k,v)
+_HERE=os.path.dirname(os.path.abspath(__file__))
+load_env_file(os.path.join(_HERE,"..",".env"))   # catalog/.env (ignored by git)
 
 DEFAULT_MODELS={"anthropic":"claude-haiku-5-5","openai":"gpt-4o-mini","gemini":"gemini-2.0-flash"}
 KEY_VARS={"anthropic":["ANTHROPIC_API_KEY"],"openai":["OPENAI_API_KEY"],"gemini":["GEMINI_API_KEY","GOOGLE_API_KEY"]}

@@ -47,4 +47,19 @@ class T(unittest.TestCase):
     def test_provider_env_wins_when_several_keys(self):
         os.environ.update(ANTHROPIC_API_KEY="a",OPENAI_API_KEY="o",QA_PROVIDER="openai");self.assertEqual(llm.pick(),"openai")
 
+class EnvFile(unittest.TestCase):
+    def test_env_file_is_read_but_does_not_override(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w",suffix=".env",delete=False) as f:
+            f.write('# comment\nGEMINI_API_KEY="from-file"\nexport OPENAI_API_KEY=abc\nANTHROPIC_API_KEY=file-value\n\nbad line\n')
+        old=dict(os.environ)
+        try:
+            for v in ("GEMINI_API_KEY","OPENAI_API_KEY"): os.environ.pop(v,None)
+            os.environ["ANTHROPIC_API_KEY"]="already-set"
+            llm.load_env_file(f.name)
+            self.assertEqual(os.environ["GEMINI_API_KEY"],"from-file");self.assertEqual(os.environ["OPENAI_API_KEY"],"abc")
+            self.assertEqual(os.environ["ANTHROPIC_API_KEY"],"already-set")
+        finally:
+            os.environ.clear();os.environ.update(old);os.unlink(f.name)
+
 if __name__=="__main__": unittest.main()
