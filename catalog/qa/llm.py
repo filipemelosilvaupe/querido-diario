@@ -8,7 +8,7 @@ Model names change often: check your provider's current list and set the QA_MODE
 Put the keys in catalog/.env (see catalog/.env.example) or export them in your shell.
 Pick the provider with QA_PROVIDER=anthropic|openai|gemini, or let it use the first key it finds.
 """
-import json,os,urllib.request,urllib.error
+import json,os,time,urllib.request,urllib.error
 
 def load_env_file(path):
     """Read KEY=VALUE lines into os.environ without overriding variables that are already set."""
@@ -40,12 +40,17 @@ def pick(provider=None):
     a=available()
     if not a: raise ValueError("no API key found: set ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY")
     return a[0]
-def _post(url,headers,body,timeout=120,opener=urllib.request.urlopen):
-    req=urllib.request.Request(url,data=json.dumps(body).encode(),headers={"Content-Type":"application/json",**headers},method="POST")
-    try:
-        with opener(req,timeout=timeout) as r: return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{e.code} from provider: {e.read().decode(errors='replace')[:400]}") from None
+RETRY_CODES={429,500,502,503,504}   # overloaded / rate limited / temporary: worth trying again
+def _post(url,headers,body,timeout=120,opener=urllib.request.urlopen,sleep=time.sleep,delays=(2,6,15)):
+    data=json.dumps(body).encode()
+    for attempt in range(len(delays)+1):
+        req=urllib.request.Request(url,data=data,headers={"Content-Type":"application/json",**headers},method="POST")
+        try:
+            with opener(req,timeout=timeout) as r: return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            detail=e.read().decode(errors="replace")[:400]
+            if e.code in RETRY_CODES and attempt<len(delays): sleep(delays[attempt]);continue
+            raise RuntimeError(f"{e.code} from provider{' (after retries)' if attempt else ''}: {detail}") from None
 
 def build_request(provider,system,user,model,max_tokens=1200):
     """Returns (url, headers, body). Separate from sending so it can be tested without a network."""
@@ -66,11 +71,11 @@ def parse_response(provider,data):
     if provider=="gemini": return "".join(p.get("text","") for p in data["candidates"][0]["content"]["parts"])
     raise ValueError(provider)
 
-def complete(system,user,provider=None,model=None,max_tokens=1200,opener=urllib.request.urlopen):
+def complete(system,user,provider=None,model=None,max_tokens=1200,opener=urllib.request.urlopen,sleep=time.sleep):
     provider=pick(provider)
     model=model or os.environ.get(f"QA_MODEL_{provider.upper()}") or os.environ.get("QA_MODEL") or DEFAULT_MODELS[provider]
     url,headers,body=build_request(provider,system,user,model,max_tokens)
-    return parse_response(provider,_post(url,headers,body,opener=opener)),provider,model
+    return parse_response(provider,_post(url,headers,body,opener=opener,sleep=sleep)),provider,model
 
 
 def list_models(provider):

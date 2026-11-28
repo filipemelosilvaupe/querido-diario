@@ -62,4 +62,27 @@ class EnvFile(unittest.TestCase):
         finally:
             os.environ.clear();os.environ.update(old);os.unlink(f.name)
 
+class Retry(unittest.TestCase):
+    def setUp(self): os.environ["GEMINI_API_KEY"]="k"
+    def tearDown(self): os.environ.pop("GEMINI_API_KEY",None)
+    def _err(self,code):
+        import urllib.error
+        return urllib.error.HTTPError("u",code,"x",{},io.BytesIO(b'{"error":"busy"}'))
+    def test_retries_a_503_then_succeeds(self):
+        calls=[];waits=[]
+        def op(req,timeout=0):
+            calls.append(1)
+            if len(calls)<3: raise self._err(503)
+            return FakeResp(json.dumps({"candidates":[{"content":{"parts":[{"text":"finally"}]}}]}).encode())
+        text,_,_=llm.complete("S","U",provider="gemini",opener=op,sleep=waits.append)
+        self.assertEqual(text,"finally");self.assertEqual(len(calls),3);self.assertEqual(waits,[2,6])
+    def test_gives_up_after_the_retries(self):
+        def op(req,timeout=0): raise self._err(503)
+        with self.assertRaisesRegex(RuntimeError,"503 from provider \\(after retries\\)"): llm.complete("S","U",provider="gemini",opener=op,sleep=lambda s:None)
+    def test_does_not_retry_a_404(self):
+        calls=[]
+        def op(req,timeout=0): calls.append(1);raise self._err(404)
+        with self.assertRaises(RuntimeError): llm.complete("S","U",provider="gemini",opener=op,sleep=lambda s:None)
+        self.assertEqual(len(calls),1)
+
 if __name__=="__main__": unittest.main()
