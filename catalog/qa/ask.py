@@ -21,15 +21,21 @@ def expand(terms):
     out=list(terms)
     for t in terms: out+=SYN.get(t,[])
     return list(dict.fromkeys(out))
-def search(q,ibge=None,k=10):
+def search(q,ibge=None,k=14,per_law=3,pool=80):
+    """BM25 over the town's chunks, then at most `per_law` chunks per law so one area-specific law cannot fill the list."""
     terms=expand([t for t in norm(q).split() if t not in STOP and len(t)>1])
     if not terms: return []
     fts=" OR ".join(f'"{t}"' for t in dict.fromkeys(terms))
     sql="SELECT c.rowid,m.town,m.label,m.year,m.status,m.source_url,m.text_status,m.amended_by,m.kind,bm25(chunks) s,c.body FROM chunks c JOIN meta m ON m.rowid=c.rowid WHERE chunks MATCH ?"
     args=[fts]
     if ibge: sql+=" AND m.ibge=?";args.append(ibge)
-    sql+=" ORDER BY (CASE m.kind WHEN 'text' THEN 0 ELSE 1 END)*0.0 + s LIMIT ?";args.append(k)
-    return db.execute(sql,args).fetchall()
+    sql+=" ORDER BY s LIMIT ?";args.append(pool)
+    out=[];seen={}
+    for r in db.execute(sql,args).fetchall():
+        if seen.get(r[2],0)>=per_law: continue
+        seen[r[2]]=seen.get(r[2],0)+1;out.append(r)
+        if len(out)>=k: break
+    return out
 SYSTEM="""Você responde perguntas sobre legislação urbanística municipal de Pernambuco para uma incorporadora.
 REGRAS:
 1. Use SOMENTE os trechos numerados abaixo. Não use conhecimento externo.
@@ -38,7 +44,9 @@ REGRAS:
 4. Se uma lei aparece como alterada ou revogada, avise e diga que o texto pode estar desatualizado.
 5. Avise quando a fonte for OCR (números podem estar errados) ou só a ementa (texto não lido).
 6. Nada aqui foi verificado por uma pessoa. Diga que a resposta é uma pista a conferir, não parecer jurídico.
-7. Se faltar a zona do terreno (o mapa de zoneamento não está nos dados), diga isso."""
+7. Se faltar a zona do terreno (o mapa de zoneamento não está nos dados), diga isso.
+8. Separe regras da cidade inteira de regras de áreas ou zonas específicas (ARU, ZEPH, avenidas, orla). Não aplique uma regra de área específica à cidade toda: diga "só se o terreno estiver em ...".
+9. Se a pergunta for ampla (falta zona, via, uso, tamanho do lote), comece pela resposta geral que as fontes permitem, depois liste até 3 perguntas que o usuário deve responder para chegar ao número exato."""
 def build_messages(q,rows):
     ctx=[]
     for i,r in enumerate(rows,1):
