@@ -7,6 +7,16 @@ PAGE="""<!doctype html><meta charset=utf-8><title>Legislação urbanística PE (
 <h2>Legislação urbanística de Pernambuco <small>(protótipo)</small></h2>
 <p class=w>Nada aqui foi verificado por uma pessoa. Resposta = pista a conferir, não parecer jurídico.</p>
 <form><input name=q value="%s" placeholder="Ex.: Qual o gabarito máximo na ZVE 02 em Olinda?" autofocus>%s</form>%s"""
+COPY_BTN="""<p><button type=button id=copy onclick="copyPrompt()" style="padding:.6rem 1rem;font-size:1rem;cursor:pointer">Copiar prompt</button> <span id=copied></span></p>
+<script>
+function copyPrompt(){
+  var t=document.getElementById('prompt').innerText, m=document.getElementById('copied');
+  function ok(){m.textContent='Copiado! Cole no seu chat.';setTimeout(function(){m.textContent=''},3000)}
+  function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');ok()}catch(e){m.textContent='Não consegui copiar: selecione o texto abaixo e use Ctrl/Cmd+C'}document.body.removeChild(a)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fallback)}else{fallback()}
+}
+</script>"""
 def provider_select(sel):
     a=llm.available()
     if not a: return ""
@@ -14,15 +24,16 @@ def provider_select(sel):
 def answer(q,prov=None):
     t=detect_town(q);rows=search(q,t[0] if t else None);prompt=build_prompt(q,rows)
     out=f"<p>Cidade: <b>{html.escape(t[1]) if t else 'não detectada (busca em todas)'}</b> — {len(rows)} trechos</p>"
+    failed=False
     if llm.available():
         system,user=build_messages(q,rows)
         try:
             text,p,m=llm.complete(system,user,provider=prov);out+=f"<h3>Resposta <small>({html.escape(p)}/{html.escape(m)})</small></h3><pre>{html.escape(text)}</pre>"
-        except Exception as e: out+=f"<p class=w>Erro do provedor: {html.escape(str(e))}</p>"
+        except Exception as e: failed=True;out+=f"<p class=w>Erro do provedor: {html.escape(str(e))}</p>"
     else:
         out+="<p class=w>Nenhuma chave de API (ANTHROPIC_API_KEY, OPENAI_API_KEY ou GEMINI_API_KEY): mostrando só as fontes e o prompt. Copie o prompt para qualquer LLM.</p>"
     out+="<h3>Fontes</h3><ol>"+"".join(f"<li>{html.escape(r[1])} — {html.escape(r[2])} <i>({r[4]}; {r[8]})</i> <a href='{html.escape(r[5])}' target=_blank>fonte</a></li>" for r in rows)+"</ol>"
-    if not llm.available(): out+=f"<h3>Prompt</h3><pre>{html.escape(prompt)}</pre>"
+    out+=f"<details{' open' if (not llm.available() or failed) else ''}><summary><b>Prompt</b> (para copiar em outro chat)</summary>"+COPY_BTN+f"<pre id=prompt>{html.escape(prompt)}</pre></details>"
     return out
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
